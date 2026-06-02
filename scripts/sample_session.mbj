@@ -1,0 +1,17 @@
+# MatchBox sample journal. Format: one command per line.
+#   SYM  id name policy(0=fifo,1=pro_rata)
+#   RISK acct maxQty maxNotional maxPos bandBps
+#   NEW  sym acct cl side(0=buy,1=sell) type(0=lim,1=mkt,2=stop,3=stoplim) tif(0=gtc,1=day,2=ioc,3=fok) px qty stopPx postOnly stp
+#   CXL  sym acct orderId
+#   AMD  sym acct orderId px qty
+#   ADV  dtNanos
+#   EOS
+SYM 1 ACME 0
+NEW 1 10 1001 0 0 0 100 200 0 0 0
+NEW 1 11 1002 0 0 0 99 100 0 0 0
+NEW 1 12 2001 1 0 0 102 150 0 0 0
+NEW 1 13 2002 1 0 0 100 120 0 0 0
+ADV 1000000
+NEW 1 14 3001 0 0 2 102 300 0 0 0
+CXL 1 10 1
+EOS
